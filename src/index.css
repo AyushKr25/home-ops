@@ -1,0 +1,470 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --color-primary-50: #edf6ef;
+  --color-primary-100: #d9ebdf;
+  --color-primary-200: #bad8c5;
+  --color-primary-300: #8abc9e;
+  --color-primary-400: #5b9979;
+  --color-primary-500: #347c61;
+  --color-primary-600: #165641;
+  --color-primary-700: #104331;
+  --color-primary-800: #103a2c;
+  --color-primary-900: #0a3025;
+  --color-gray-50: #f6f7f4;
+  --color-gray-100: #eff1ec;
+  --color-gray-200: #e1e5de;
+  --color-gray-300: #c8d0c9;
+  --color-gray-400: #88938d;
+  --color-gray-500: #606e68;
+  --color-gray-600: #4d5d55;
+  --color-gray-700: #35473e;
+  --color-gray-800: #25352d;
+  --color-gray-900: #172d22;
+}
+@layer base {
+  * {
+    border-color: var(--color-gray-200);
+  }
+  body {
+    background: var(--color-gray-50);
+    color: var(--color-gray-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #79b79e;
+    outline-offset: 3px;
+  }
+  button,
+  input,
+  select {
+    min-height: 40px;
+  }
+  [type='checkbox'],
+  [type='radio'] {
+    min-height: auto;
+  }
+}
+.auth-page {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  padding: 32px;
+  background: #f2f1e9;
+  color: #183b2e;
+  color-scheme: light;
+}
+.auth-panel {
+  width: min(1000px, calc(100vw - 64px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  background: #fffefa;
+  border: 1px solid #dedfd6;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px #21391c09;
+}
+.auth-panel figure {
+  min-height: 100%;
+  position: relative;
+  background: #dce5d1;
+}
+.auth-panel figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.auth-form {
+  align-self: center;
+  width: 100%;
+  padding: 56px 32px 56px 64px;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -1px;
+}
+.auth-form .wordmark {
+  margin-bottom: 48px;
+}
+.auth-form h1,
+main h1.text-2xl,
+.display-title {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+main h1.text-2xl,
+.display-title {
+  font-size: clamp(32px, 3vw, 40px);
+}
+.auth-form h1 {
+  font-size: clamp(40px, 4vw, 52px);
+}
+.auth-form > p {
+  color: #5e6b63;
+  margin: 8px 0 32px;
+  font-size: 15px;
+}
+.auth-form label {
+  font-weight: 550;
+  margin-bottom: 8px;
+  color: #273d32;
+}
+.auth-form input {
+  height: 48px;
+  font-size: 15px;
+  background: white;
+  color: #173527;
+  border-color: #cdd5cc;
+}
+.auth-form input::placeholder {
+  color: #76837d;
+}
+.auth-form .eye {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  color: #536c60;
+}
+.auth-form .forgot {
+  position: absolute;
+  right: 0;
+  top: 0;
+  min-height: 20px;
+  font-size: 13px;
+}
+.auth-form a,
+.forgot,
+.auth-switch button {
+  color: #145d46;
+  font-weight: 600;
+}
+.auth-form a:hover,
+.forgot:hover,
+.auth-switch button:hover {
+  text-decoration: underline;
+}
+.auth-switch {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #5e6b63;
+}
+.auth-page footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #5c6a61;
+}
+@media (max-width: 850px) {
+  .auth-panel {
+    gap: 8px;
+  }
+  .auth-form {
+    padding: 36px 28px;
+  }
+}
+@media (max-width: 700px) {
+  .auth-page {
+    padding: 16px;
+  }
+  .auth-panel {
+    width: min(456px, calc(100vw - 32px));
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-radius: 16px;
+  }
+  .auth-panel figure {
+    order: -1;
+    height: clamp(112px, 23svh, 180px);
+  }
+  .auth-panel figure img {
+    object-position: 50% 61%;
+  }
+  .auth-form {
+    padding: 24px;
+  }
+  .auth-form .wordmark {
+    margin-bottom: 24px;
+    font-size: 20px;
+  }
+  .auth-form .wordmark img {
+    width: 28px;
+  }
+  .auth-form > p {
+    margin-bottom: 20px;
+  }
+  .auth-page footer {
+    font-size: 12px;
+  }
+  main .flex.items-center.justify-between {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* Print support: hide interactive chrome, show only the invoice sheet */
+@media screen {
+  .print-only {
+    display: none;
+  }
+}
+
+@media print {
+  .no-print,
+  nav,
+  aside,
+  button {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+}
+
+/* ============================================
+   Dark mode — class-based, toggled on <html class="dark">
+   Overrides the light utility classes used across the app.
+   ============================================ */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b1220;
+  color: #e5e7eb;
+}
+
+/* Backgrounds */
+html.dark .bg-white {
+  background-color: #111827;
+}
+html.dark .bg-white\/95 {
+  background-color: rgba(17, 24, 39, 0.95);
+}
+html.dark .bg-gray-50 {
+  background-color: #0b1220;
+}
+html.dark .bg-gray-100 {
+  background-color: #1f2937;
+}
+html.dark .bg-gray-200 {
+  background-color: #374151;
+}
+html.dark .bg-gray-300 {
+  background-color: #4b5563;
+}
+
+/* Text */
+html.dark .text-gray-900 {
+  color: #f3f4f6;
+}
+html.dark .text-gray-800 {
+  color: #e5e7eb;
+}
+html.dark .text-gray-700 {
+  color: #d1d5db;
+}
+html.dark .text-gray-600 {
+  color: #9ca3af;
+}
+html.dark .text-gray-500 {
+  color: #9ca3af;
+}
+html.dark .text-gray-400 {
+  color: #6b7280;
+}
+
+/* Borders */
+html.dark .border-gray-200 {
+  border-color: #374151;
+}
+html.dark .border-gray-300 {
+  border-color: #4b5563;
+}
+
+/* Sidebar / header affordances */
+html.dark .hover\:bg-gray-100:hover {
+  background-color: #1f2937;
+}
+html.dark .bg-primary-50 {
+  background-color: rgba(2, 132, 199, 0.18);
+}
+html.dark .text-primary-700 {
+  color: #7dd3fc;
+}
+html.dark .text-primary-600 {
+  color: #38bdf8;
+}
+html.dark .bg-primary-100 {
+  background-color: rgba(2, 132, 199, 0.25);
+}
+html.dark .text-primary-700 .bg-primary-100 {
+  color: #bae6fd;
+}
+
+/* Inputs, textareas, selects */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #111827;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+
+/* Table rows and striping */
+html.dark table {
+  border-color: #374151;
+}
+
+/* Badges keep readable contrast */
+html.dark .bg-yellow-50,
+html.dark .bg-green-50,
+html.dark .bg-red-50,
+html.dark .bg-blue-50,
+html.dark .bg-orange-50,
+html.dark .bg-purple-50 {
+  background-color: #1f2937;
+}
+
+/* Modals already target .bg-white via override above */
+html.dark .bg-black\/50 {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+
+/* AI chat widget + cards inside gray-50 sections */
+html.dark .bg-primary-600 {
+  background-color: #0284c7;
+}
+
+/* Scrollbars */
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: #374151;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 256px;
+  background: white;
+  z-index: 40;
+  border-right: 1px solid var(--color-gray-200);
+}
+.side.compact {
+  width: 64px;
+}
+.side.compact .nav-row {
+  justify-content: center;
+}
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  width: 100%;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-gray-700);
+}
+.nav-row:hover {
+  background: #f3f6f1;
+}
+.nav-row.current {
+  background: #dfede4;
+  color: #164c39;
+  font-weight: 600;
+}
+.nav-row.nested {
+  padding-left: 32px;
+  min-height: 40px;
+  font-size: 13px;
+}
+.nav-row.nested svg {
+  width: 16px;
+}
+.workspace-header button {
+  min-width: 32px;
+}
+main table th {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+}
+main table td {
+  font-size: 14px;
+}
+main .shadow-sm {
+  box-shadow: none;
+}
+main .font-bold {
+  font-weight: 600;
+}
+.dark .side {
+  background: #111827;
+  border-color: #374151;
+}
+.dark .nav-row,
+.dark .workspace-header button {
+  color: #ddd;
+}
+.dark .nav-row.current,
+.dark .nav-row:hover {
+  background: #264839;
+  color: white;
+}
+.dark .wordmark {
+  color: #edf5ef;
+}
+.dark .side img {
+  background: white;
+  border-radius: 6px;
+}
+@media (max-width: 1023px) {
+  .side:not(.drawer) {
+    display: none;
+  }
+}

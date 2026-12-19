@@ -1,0 +1,40 @@
+[auth]
+site_url = "https://home-ops-ayushkr25.netlify.app"
+additional_redirect_urls = ["https://home-ops-ayushkr25.netlify.app/login", "https://home-ops-ayushkr25.netlify.app/reset"]
+minimum_password_length = 12
+
+[functions.ai-chat]
+verify_jwt = false
+
+[functions.ai-insights]
+verify_jwt = false
+
+[functions.assign-worker]
+verify_jwt = false
+
+[functions.complete-booking]
+verify_jwt = false
+
+[functions.create-booking]
+verify_jwt = false
+
+[functions.create-expense]
+verify_jwt = false
+
+[functions.create-sale]
+verify_jwt = false
+
+[functions.get-available-slots]
+verify_jwt = false
+
+[functions.record-payment]
+verify_jwt = false
+
+[functions.settle-wallet]
+verify_jwt = false
+
+[functions.update-job-status]
+verify_jwt = false
+
+[functions.create-worker]
+verify_jwt = false
